@@ -1,17 +1,349 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { articles } from '../data/articles';
+import { videos } from '../data/videos';
+import { episodes } from '../data/episodes';
 
+const featuredArticle = articles[0];
+const latestVideo = videos[0];
+const latestEpisode = episodes[0];
+
+const articlesTop    = articles.slice(1, 5);   // 4 items
+const videosTop      = videos.slice(1, 3);     // 2 items
+const episodesTop    = episodes.slice(1, 5);   // 4 items
+
+const articlesBottom = articles.slice(5);      // 5 items
+const videosBottom   = videos.slice(3);        // 3 items
+const episodesBottom = episodes.slice(5, 9);   // 4 items
+
+function formatDate(d: string) {
+  return new Date(d).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- Hero: Featured Article + sidebar -->
+  <section id="hero" style="border-bottom: 1px solid var(--border);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+      <div class="grid md:grid-cols-[1fr_260px] gap-10 items-start">
+
+        <!-- Featured article -->
+        <div>
+          <div class="flex items-center gap-2 mb-5">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded" style="background-color: var(--bg-subtle); color: var(--text-faint);">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h12v1H2V2zm0 3h12v1H2V5zm0 3h8v1H2V8zm0 3h10v1H2v-1z"/></svg>
+              Read
+            </span>
+            <span class="text-[10px] font-semibold tracking-widest uppercase" style="color: var(--text-faint);">Featured</span>
+          </div>
+          <h1 class="text-3xl sm:text-[2.6rem] font-bold leading-tight mb-4">
+            <a href={`/articles/${featuredArticle.slug}`} class="hover:text-[#930000] transition-colors">
+              {featuredArticle.title}
+            </a>
+          </h1>
+          <p class="text-lg leading-relaxed mb-5" style="color: var(--text-muted);">
+            {featuredArticle.excerpt}
+          </p>
+          <div class="flex items-center gap-2 text-xs mb-4" style="color: var(--text-faint);">
+            <span>{formatDate(featuredArticle.date)}</span>
+            <span>·</span>
+            <span>{featuredArticle.readTime}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            {featuredArticle.tags.map(tag => (
+              <span class="px-2 py-0.5 rounded text-xs tracking-wide capitalize" style="background-color: var(--bg-subtle); color: var(--text-faint);">{tag}</span>
+            ))}
+          </div>
+          <a href={`/articles/${featuredArticle.slug}`} class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#930000] hover:text-[#b30000] transition-colors">
+            Read →
+          </a>
+        </div>
+
+        <!-- Sidebar: latest watch + latest listen -->
+        <aside class="hidden md:flex flex-col gap-0" style="border-left: 1px solid var(--border); padding-left: 2rem;">
+          <div class="pb-6" style="border-bottom: 1px solid var(--border);">
+            <div class="flex items-center gap-1.5 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded" style="background-color: var(--bg-subtle); color: var(--text-faint);">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M6 4l6 4-6 4V4z"/><rect x="0" y="0" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                Watch
+              </span>
+            </div>
+            <a href={`https://youtube.com/watch?v=${latestVideo.youtubeId}`} target="_blank" rel="noopener" class="group block">
+              <div class="relative mb-2 rounded overflow-hidden">
+                <img src={`https://img.youtube.com/vi/${latestVideo.youtubeId}/mqdefault.jpg`} alt={latestVideo.title} class="w-full group-hover:opacity-85 transition-opacity" />
+                <span class="absolute bottom-1.5 right-1.5 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded" style="background-color: rgba(0,0,0,0.75); color: #fff;">{latestVideo.duration}</span>
+              </div>
+              <h3 class="font-semibold text-sm leading-snug group-hover:text-[#930000] transition-colors mb-1">{latestVideo.title}</h3>
+              <p class="text-xs" style="color: var(--text-faint);">{formatDate(latestVideo.date)}</p>
+            </a>
+          </div>
+          <div class="pt-6">
+            <div class="flex items-center gap-1.5 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded" style="background-color: var(--bg-subtle); color: var(--text-faint);">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5 5 0 0 0-5 5v1H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a5 5 0 0 0 10 0h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5z"/></svg>
+                Listen
+              </span>
+            </div>
+            <a href={`/episodes/${latestEpisode.slug}`} class="group block">
+              <div class="text-xs mb-1.5" style="color: var(--text-faint);">Ep. {latestEpisode.number} · {formatDate(latestEpisode.date)} · {latestEpisode.duration}</div>
+              <h3 class="font-semibold text-sm leading-snug group-hover:text-[#930000] transition-colors mb-1.5">{latestEpisode.title}</h3>
+              <p class="text-xs leading-relaxed line-clamp-3" style="color: var(--text-muted);">{latestEpisode.description}</p>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three channel streams — newsletter bisects the columns -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10">
+    <div class="channels-grid">
+
+      <!-- ── ROW 1: column headers ── -->
+      <div class="col-read">
+        <div class="col-header">
+          <span class="col-label">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" class="opacity-60"><path d="M2 2h12v1H2V2zm0 3h12v1H2V5zm0 3h8v1H2V8zm0 3h10v1H2v-1z"/></svg>
+            Read
+          </span>
+          <a href="/articles" class="col-all-link">All →</a>
+        </div>
+      </div>
+      <div class="col-watch">
+        <div class="col-header">
+          <span class="col-label">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" class="opacity-60"><path d="M6 4l6 4-6 4V4z"/><rect x="0" y="0" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            Watch
+          </span>
+          <a href="/videos" class="col-all-link">All →</a>
+        </div>
+      </div>
+      <div class="col-listen">
+        <div class="col-header">
+          <span class="col-label">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" class="opacity-60"><path d="M8 1a5 5 0 0 0-5 5v1H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a5 5 0 0 0 10 0h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5z"/></svg>
+            Listen
+          </span>
+          <a href="/episodes" class="col-all-link">All →</a>
+        </div>
+      </div>
+
+      <!-- ── ROW 2: top items ── -->
+      <div class="col-read">
+        <ul>
+          {articlesTop.map((article, i) => (
+            <li class="read-item group item-row" style={i < articlesTop.length - 1 ? "border-bottom: 1px solid var(--border);" : ""}>
+              <div class="item-meta">{formatDate(article.date)} · {article.readTime}</div>
+              <a href={`/articles/${article.slug}`}>
+                <h3 class="item-title group-hover:text-[#930000]">{article.title}</h3>
+              </a>
+              <p class="item-excerpt">{article.excerpt}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="col-watch">
+        <ul>
+          {videosTop.map((video, i) => (
+            <li class="watch-item group item-row" style={i < videosTop.length - 1 ? "border-bottom: 1px solid var(--border);" : ""}>
+              <a href={`https://youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener" class="block">
+                <div class="relative mb-2 rounded overflow-hidden">
+                  <img src={`https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg`} alt={video.title} class="w-full group-hover:opacity-85 transition-opacity" />
+                  <span class="vid-duration">{video.duration}</span>
+                </div>
+                <div class="item-meta">{formatDate(video.date)}</div>
+                <h3 class="item-title group-hover:text-[#930000]">{video.title}</h3>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="col-listen">
+        <ul>
+          {episodesTop.map((ep, i) => (
+            <li class="listen-item group item-row" style={i < episodesTop.length - 1 ? "border-bottom: 1px solid var(--border);" : ""}>
+              <div class="item-meta">Ep. {ep.number} · {formatDate(ep.date)} · {ep.duration}</div>
+              <a href={`/episodes/${ep.slug}`}>
+                <h3 class="item-title group-hover:text-[#930000]">{ep.title}</h3>
+              </a>
+              <p class="item-excerpt">{ep.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- ── NEWSLETTER ROW: spans all 3 columns ── -->
+      <div class="newsletter-row">
+        <div class="newsletter-inner">
+          <p class="text-[10px] font-bold tracking-widest uppercase mb-2" style="color: var(--text-faint);">Newsletter</p>
+          <h2 class="text-2xl font-bold mb-1.5">Stay in the loop</h2>
+          <p class="text-sm mb-5" style="color: var(--text-muted);">New articles, videos, and episodes — weekly.</p>
+          <form class="flex max-w-sm mx-auto gap-2" onsubmit="return false;">
+            <input
+              type="email"
+              placeholder="your@email.com"
+              class="flex-1 px-4 py-2.5 rounded-full text-sm outline-none focus:ring-2 focus:ring-[#930000]"
+              style="background-color: var(--bg); color: var(--text); border: 1px solid var(--border);"
+            />
+            <button type="submit" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-colors hover:bg-[#6e0000]" style="background-color: #930000;">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ── ROW 3: bottom items (continue below newsletter) ── -->
+      <div class="col-read">
+        <ul>
+          {articlesBottom.map((article, i) => (
+            <li class="read-item group item-row" style={i < articlesBottom.length - 1 ? "border-bottom: 1px solid var(--border);" : ""}>
+              <div class="item-meta">{formatDate(article.date)} · {article.readTime}</div>
+              <a href={`/articles/${article.slug}`}>
+                <h3 class="item-title group-hover:text-[#930000]">{article.title}</h3>
+              </a>
+              <p class="item-excerpt">{article.excerpt}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="col-watch">
+        <ul>
+          {videosBottom.map((video, i) => (
+            <li class="watch-item group item-row" style={i < videosBottom.length - 1 ? "border-bottom: 1px solid var(--border);" : ""}>
+              <a href={`https://youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener" class="block">
+                <div class="relative mb-2 rounded overflow-hidden">
+                  <img src={`https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg`} alt={video.title} class="w-full group-hover:opacity-85 transition-opacity" />
+                  <span class="vid-duration">{video.duration}</span>
+                </div>
+                <div class="item-meta">{formatDate(video.date)}</div>
+                <h3 class="item-title group-hover:text-[#930000]">{video.title}</h3>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="col-listen">
+        <ul>
+          {episodesBottom.map((ep, i) => (
+            <li class="listen-item group item-row" style={i < episodesBottom.length - 1 ? "border-bottom: 1px solid var(--border);" : ""}>
+              <div class="item-meta">Ep. {ep.number} · {formatDate(ep.date)} · {ep.duration}</div>
+              <a href={`/episodes/${ep.slug}`}>
+                <h3 class="item-title group-hover:text-[#930000]">{ep.title}</h3>
+              </a>
+              <p class="item-excerpt">{ep.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="pb-16"></div>
+</BaseLayout>
+
+<style>
+  /* ── Grid layout ── */
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .col-read   { grid-column: 1; padding-right: 1.5rem; }
+  .col-watch  { grid-column: 2; padding: 0 1.5rem; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+  .col-listen { grid-column: 3; padding-left: 1.5rem; }
+
+  /* ── Column headers ── */
+  .col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #930000;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0;
+  }
+  .col-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .col-all-link {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    transition: color 0.15s;
+  }
+  .col-all-link:hover { color: #930000; }
+
+  /* ── Items ── */
+  .item-row { padding: 1rem 0; }
+  .item-meta { font-size: 0.6875rem; color: var(--text-faint); margin-bottom: 0.25rem; }
+  .item-title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    margin-bottom: 0.375rem;
+    transition: color 0.15s;
+  }
+  .item-excerpt {
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .vid-duration {
+    position: absolute;
+    bottom: 0.375rem;
+    right: 0.375rem;
+    font-size: 0.625rem;
+    font-family: monospace;
+    font-weight: 600;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background-color: rgba(0,0,0,0.75);
+    color: #fff;
+  }
+
+  /* ── Newsletter row ── */
+  .newsletter-row {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg);
+  }
+  .newsletter-inner {
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+
+  /* ── Mobile: stack columns ── */
+  @media (max-width: 1023px) {
+    .channels-grid { grid-template-columns: 1fr; }
+    .col-read, .col-watch, .col-listen {
+      grid-column: 1;
+      padding: 0;
+      border: none;
+    }
+    .newsletter-row {
+      grid-column: 1;
+      background-image: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  gsap.from('#hero', { opacity: 0, y: 24, duration: 0.7, ease: 'power2.out' });
+  gsap.from('.col-read, .col-watch, .col-listen', { opacity: 0, y: 20, duration: 0.5, stagger: 0.08, ease: 'power2.out', delay: 0.2 });
+</script>

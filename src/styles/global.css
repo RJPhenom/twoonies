@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #930000;
+  --color-brand-red-dark: #6e0000;
+  --color-brand-red-light: #b30000;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Georgia", serif;
+}
+
+/* Dark mode (default) */
+:root {
+  --bg: #000000;
+  --bg-subtle: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --text-faint: rgba(255, 255, 255, 0.4);
+  color-scheme: dark;
+}
+
+/* Light mode */
+:root.light {
+  --bg: #ffffff;
+  --bg-subtle: #f0f0f0;
+  --border: rgba(0, 0, 0, 0.2); /* divider darkness — tweak this value */
+  --text: #111111;
+  --text-muted: rgba(0, 0, 0, 0.65);
+  --text-faint: rgba(0, 0, 0, 0.4);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    --bg: #ffffff;
+    --bg-subtle: #f0f0f0;
+    --border: rgba(0, 0, 0, 0.18);
+    --text: #111111;
+    --text-muted: rgba(0, 0, 0, 0.65);
+    --text-faint: rgba(0, 0, 0, 0.4);
+    color-scheme: light;
+  }
+}
+
+/* Inverted bg for episode art — white on dark, near-black on light */
+.episode-art-bg {
+  background-color: #ffffff;
+}
+:root.light .episode-art-bg {
+  background-color: #111111;
+}
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) .episode-art-bg {
+    background-color: #111111;
+  }
+}
+
+/* Show correct logo variant based on theme */
+/* dark mode: white bg → show light logo, hide original */
+.episode-art-logo-dark {
+  display: block;
+}
+.episode-art-logo-light {
+  display: none;
+}
+/* light mode: dark bg → show original logo, hide light */
+:root.light .episode-art-logo-dark {
+  display: none;
+}
+:root.light .episode-art-logo-light {
+  display: block;
+}
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) .episode-art-logo-dark {
+    display: none;
+  }
+  :root:not(.dark) .episode-art-logo-light {
+    display: block;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

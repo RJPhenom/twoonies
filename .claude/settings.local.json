@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create astro@latest . -- --template minimal --no-install --typescript strict --git false)",
+      "Bash(npm create astro@latest -- --template minimal --no-install --typescript strict --git false)",
+      "Bash(rm -rf y)",
+      "Bash(npm create astro@latest _tmp -- --template minimal --no-install --git false --yes)",
+      "Bash(mv _tmp/* _tmp/.[!.]* .)",
+      "Bash(rm -rf _tmp)",
+      "Bash(npm install)",
+      "Bash(npx astro add tailwind --yes)",
+      "Bash(npm install gsap)",
+      "WebSearch",
+      "Bash(mv \"/c/Users/rj/Documents/Projects/Visual Studio Code/canadianbanker.ca/public/twoonies_wordmark_white.svg\" \"/c/Users/rj/Documents/Projects/Visual Studio Code/canadianbanker.ca/public/cb_wordmark_white.svg\")",
+      "Bash(mv \"/c/Users/rj/Documents/Projects/Visual Studio Code/canadianbanker.ca/public/twoonies_wordmark_black.svg\" \"/c/Users/rj/Documents/Projects/Visual Studio Code/canadianbanker.ca/public/cb_wordmark_black.svg\")",
+      "Bash(BASE=\"/c/Users/rj/Documents/Projects/Visual Studio Code/canadianbanker.ca\")",
+      "Bash(__NEW_LINE_f491d096378652c1__ find \"$BASE\" -type f \\\\\\( -name \"*.astro\" -o -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.js\" -o -name \"*.json\" -o -name \"*.md\" -o -name \"*.css\" -o -name \"*.html\" -o -name \"*.svg\" -o -name \"*.txt\" -o -name \"*.env\" \\\\\\) ! -path \"*/node_modules/*\" ! -path \"*/.git/*\")",
+      "Bash(grep '\"\"name\"\"' \"/c/Users/rj/Documents/Projects/Visual Studio Code/canadianbanker.ca/package.json\")"
+    ]
+  }
+}

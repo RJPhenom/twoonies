@@ -1,0 +1,162 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Twoonies — Canadian Politics & Culture Podcast',
+  description = 'Honest, irreverent talk about Canadian politics and culture. New episodes every week.',
+} = Astro.props;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/articles', label: 'Read' },
+  { href: '/videos', label: 'Watch' },
+  { href: '/episodes', label: 'Listen' },
+  { href: '/about', label: 'About' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/twoonies_wordmark_black.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <style>
+      .navbar-main { background-color: #930000; }
+      .navbar-subscribe { background-color: rgba(0,0,0,0.2); color: #ffffff; }
+      .navbar-subscribe:hover { background-color: rgba(0,0,0,0.35); }
+      .navbar-toggle { color: rgba(255,255,255,0.6); }
+      .navbar-toggle:hover { color: #ffffff; }
+    </style>
+    <script is:inline>
+      // Apply theme class before paint to avoid flash
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'light' || (!stored && !prefersDark)) {
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+
+    <!-- Nav -->
+    <header class="sticky top-0 z-50">
+      <!-- Main bar: logo + subscribe + theme toggle -->
+      <div class="navbar-main">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-3 items-center h-16">
+          <div></div>
+          <div class="flex justify-center">
+            <a href="/">
+              <img src="/twoonies_nav_logo.svg" alt="Twoonies" class="h-[3rem] w-auto" />
+            </a>
+          </div>
+          <div class="flex items-center gap-6 justify-end">
+            <a
+              href="/subscribe"
+              class="navbar-subscribe text-sm font-semibold px-4 py-2 rounded-full transition-colors"
+            >
+              Subscribe
+            </a>
+            <!-- Theme toggle -->
+            <button
+              id="theme-toggle"
+              aria-label="Toggle light/dark mode"
+              class="navbar-toggle transition-colors"
+            >
+              <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+              <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Channel nav — top of content, not sticky -->
+    <div style="background-color: var(--bg); border-bottom: 1px solid var(--border);">
+      <nav class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-center h-10 gap-8">
+        {nav.map(({ href, label }) => (
+          <a
+            href={href}
+            class={`text-sm font-medium transition-colors hover:text-[#930000] ${
+              (href === '/' ? currentPath === '/' : currentPath.startsWith(href))
+                ? 'text-[#930000]'
+                : 'text-[var(--text-faint)]'
+            }`}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="py-2 mt-16" style="border-top: 1px solid var(--border); color: var(--text-muted);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <span>© {new Date().getFullYear()} Twoonies</span>
+        <div class="flex items-center gap-5">
+          {nav.map(({ href, label }) => (
+            <a href={href} class="hover:text-brand-red transition-colors">{label}</a>
+          ))}
+          <a
+            href="/subscribe"
+            class="text-sm font-semibold px-4 py-1.5 rounded-full transition-colors"
+            style="background-color: #930000; color: white;"
+            onmouseover="this.style.backgroundColor='#6e0000'"
+            onmouseout="this.style.backgroundColor='#930000'"
+          >
+            Subscribe
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('theme-toggle');
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      const html = document.documentElement;
+
+      function syncIcons() {
+        const isLight = html.classList.contains('light');
+        sun?.classList.toggle('hidden', isLight);
+        moon?.classList.toggle('hidden', !isLight);
+      }
+      syncIcons();
+
+      toggle?.addEventListener('click', () => {
+        const goingLight = !html.classList.contains('light');
+        html.classList.toggle('dark', !goingLight);
+        html.classList.toggle('light', goingLight);
+        localStorage.setItem('theme', goingLight ? 'light' : 'dark');
+        syncIcons();
+      });
+    </script>
+  </body>
+</html>

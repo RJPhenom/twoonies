@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact — Twoonies Podcast"
+  description="Get in touch with the Twoonies podcast team."
+>
+  <div class="max-w-xl mx-auto px-4 sm:px-6 py-14">
+    <p class="text-brand-red text-xs font-semibold uppercase tracking-widest mb-4">Contact</p>
+    <h1 id="contact-title" class="text-4xl font-bold mb-4">Get in Touch</h1>
+    <p class="leading-relaxed mb-10" style="color: var(--text-muted);">
+      Want to suggest a topic, pitch yourself as a guest, or just tell us we're wrong? We'd love to hear from you.
+    </p>
+
+    <form id="contact-form" class="space-y-5" novalidate>
+      <div>
+        <label for="name" class="block text-sm font-medium mb-1.5" style="color: var(--text-muted);">Name</label>
+        <input id="name" name="name" type="text" required placeholder="Your name"
+          class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors"
+          style="background-color: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);" />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium mb-1.5" style="color: var(--text-muted);">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com"
+          class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors"
+          style="background-color: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);" />
+      </div>
+      <div>
+        <label for="subject" class="block text-sm font-medium mb-1.5" style="color: var(--text-muted);">Subject</label>
+        <select id="subject" name="subject"
+          class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors appearance-none"
+          style="background-color: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);">
+          <option value="">Select a reason…</option>
+          <option value="guest">Guest pitch</option>
+          <option value="topic">Topic suggestion</option>
+          <option value="feedback">Feedback</option>
+          <option value="media">Media / press</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-medium mb-1.5" style="color: var(--text-muted);">Message</label>
+        <textarea id="message" name="message" required rows="5" placeholder="What's on your mind?"
+          class="w-full rounded-lg px-4 py-3 text-sm focus:outline-none transition-colors resize-none"
+          style="background-color: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);"></textarea>
+      </div>
+      <button type="submit"
+        class="w-full text-white font-semibold py-3 px-6 rounded-lg transition-colors hover:opacity-90"
+        style="background-color: #930000;">
+        Send Message
+      </button>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  gsap.from('#contact-title', { opacity: 0, y: 24, duration: 0.7, ease: 'power2.out' });
+  gsap.from('#contact-form > *', {
+    opacity: 0, y: 16, duration: 0.4, stagger: 0.08, ease: 'power2.out', delay: 0.2,
+  });
+</script>

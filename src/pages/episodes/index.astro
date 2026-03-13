@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { episodes } from '../../data/episodes';
+
+function formatDate(d: string) {
+  return new Date(d).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+---
+
+<BaseLayout title="Listen — Twoonies" description="All podcast episodes on Canadian politics and culture.">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-center gap-2 mb-8" style="border-bottom: 2px solid #930000; padding-bottom: 0.75rem;">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" style="color: var(--text-faint);"><path d="M8 1a5 5 0 0 0-5 5v1H2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a5 5 0 0 0 10 0h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5z"/></svg>
+      <h1 class="text-xs font-bold tracking-widest uppercase" style="color: var(--text-faint);">Listen — All Episodes</h1>
+    </div>
+    <ul style="border-top: 1px solid var(--border);">
+      {episodes.map((ep) => (
+        <li class="episode-item py-6 flex flex-col sm:flex-row sm:items-start gap-4 group" style="border-bottom: 1px solid var(--border);">
+          <div class="shrink-0 text-right hidden sm:block w-10 pt-1">
+            <span class="text-sm font-mono" style="color: var(--text-faint);">{ep.number}</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="sm:hidden text-xs font-mono" style="color: var(--text-faint);">Ep. {ep.number}</span>
+              <span class="text-xs" style="color: var(--text-faint);">{formatDate(ep.date)}</span>
+              <span class="text-xs" style="color: var(--text-faint);">· {ep.duration}</span>
+            </div>
+            <a href={`/episodes/${ep.slug}`}>
+              <h2 class="font-semibold text-lg group-hover:text-[#930000] transition-colors mb-1">{ep.title}</h2>
+            </a>
+            <p class="text-sm leading-relaxed line-clamp-2" style="color: var(--text-muted);">{ep.description}</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              {ep.tags.map(tag => (
+                <span class="px-1.5 py-0.5 rounded text-xs tracking-wide capitalize" style="background-color: var(--bg-subtle); color: var(--text-faint);">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div class="shrink-0 pt-1">
+            <a href={`/episodes/${ep.slug}`} class="text-xs font-medium group-hover:text-[#930000] transition-colors" style="color: var(--text-faint);">
+              Listen →
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  gsap.from('.episode-item', { opacity: 0, y: 18, duration: 0.5, stagger: 0.07, ease: 'power2.out' });
+</script>
